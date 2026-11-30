@@ -19,12 +19,6 @@ Ask for concrete recall. “What changed? What did the product do? Who was this 
 | “I'd send that to my sister, but I wouldn't buy it.” | A shareable problem with weak product fit, an unsuitable audience, or the wrong offer | Keep the useful insight. Check who the offer serves and whether the action is appropriate at that moment. |
 | “Where do I go?” | The action is ambiguous or the destination changes the offer | State the next step in the reader's vocabulary. Check the promise against the actual page, date, price, or process. |
 
-### An edit at the level of a sentence
-
-A fictional plant nursery runs a pot-fitting bench. The brief says visitors can bring an empty pot and try nursery pots inside it before purchase. The draft opens with “The planting hack nobody tells you about.” The film ends with a tray of seedlings. A reader could reasonably expect a gardening trick and leave with pictures of products.
-
-Open instead on a nursery pot catching halfway down a decorative planter. “Same rim width. Will it sit flat?” Show the two bases side by side. The taper explains the snag. Try the alternative, then hold the final shot long enough to see it sitting flat. Close with “Bring your empty planter to the fitting bench.” The new version needs a real pair that behaves as shown. Without that pair, open with the invitation and demonstrate the fit you actually get.
-
 ## Read performance as evidence for the next edit
 
 Start with the purpose of this particular piece. A product launch email can work if the right readers visit the specification sheet. A training video might succeed when fewer people ask the same question. A private forward to the person who approves a purchase may matter even when a platform cannot see it.
@@ -40,10 +34,8 @@ Start with the purpose of this particular piece. A product launch email can work
 
 Use the platform's actual event definitions and name them in the analysis. For email, clicks or completed actions usually give a clearer picture of reader intent than opens alone. For campaigns with multiple steps, identify which step lost people before rewriting the story. Without trackable events, a small number of observed reads or sales conversations can still produce a specific edit worth trying.
 
-### A test that could change the next draft
+### Run a comparison
 
-Suppose two fictional edits each receive 1,000 video starts from a comparable placement. The question-first version gets 420 three-second viewers and 24 sample requests. The splashier reveal gets 590 three-second viewers and 18 requests. The second opener improved the early hold rate from 42% to 59% in these observations. The request rate went from 2.4% to 1.8%. This is a tradeoff worth investigating. These counts alone cannot identify the cause or a reliable winner.
+Choose the outcome before reviewing the data. Record the audience, allocation, placement, dates, eligible exposure, event definition, count, and denominator for each version. To isolate a creative choice, vary that choice while keeping the offer, destination, and distribution comparable. Comparing two complete pieces can inform a choice between them. Isolating the effect of one element requires a comparison designed for that element.
 
-If qualified sample requests are the brief, inspect who each opening attracts and what happens between the reveal and the offer. Try changing the reveal's first-frame wording to identify the intended buyer while keeping the rest of that edit, offer, audience, and destination stable. Write down the main outcome and the early hold rate before running it. Compare like exposure and sufficient observation time for requests to arrive. If volume is too low for a confident decision, keep the practical finding as a hypothesis and show both counts.
-
-For a small team with one creative slot, make the test cheap. Give a few target readers two opening screenshots with the brand names covered. Ask what they expect to see next. Choose the one that predicts the story you can deliver and document the reason. That is an editorial decision you can make without manufacturing a performance forecast.
+When audience or placement differs, report both rates and counts and use the contrast to diagnose where a change may help. When attention and the main outcome diverge, inspect who each version attracts and where people stop. If volume is low, use feedback to make a specific revision and label the expected result as a hypothesis.

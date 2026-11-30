@@ -1,6 +1,6 @@
 # Visual atlas
 
-These are the 16 screenshots supplied from Tuan Le’s article, arranged in capture order. The article artwork belongs to its respective rights holders. Use these figures to study the creative decisions. Their curves and time labels illustrate the author’s method. [Read Tuan Le’s original article](https://x.com/tuanle/status/2127094045239566601)
+These are the 16 screenshots supplied from Tuan Le’s article, arranged in capture order. The article artwork belongs to its respective rights holders. Use these figures to look up the article’s concepts. The curves and time labels illustrate the author’s method. [Read Tuan Le’s original article](https://x.com/tuanle/status/2127094045239566601)
 
 ![The closing illustration maps Stop to the first glance, Stay to the opening, Feel to the middle, Finish to the resolution, and Send to what happens afterward.](figures/16-five-stages.png)
 
@@ -8,7 +8,7 @@ These are the 16 screenshots supplied from Tuan Le’s article, arranged in capt
 | --- | --- | --- |
 | [01 · Cover](figures/01-cover.png) | An orange brain interrupts a line that climbs, dips and recovers. It introduces the article’s subject. | Sketch how your audience’s interest might change across the piece. Which moment gives them a reason to keep going? |
 | [02 · Three reasons to stop](figures/02-three-reasons-to-stop.png) | The marked center joins three responses. I recognize this format, something surprises me, and it concerns me. | Show someone just the opening. Can they name what kind of piece it is, the detail that caught their eye, and who would care? |
-| [03 · Mere exposure](figures/03-mere-exposure.png) | The curve rises as the format grows familiar and then flattens. The example concerns recognizing the *kind* of video. | Name a format the audience already knows. Keep one recognizable convention and put a fresh subject inside it. |
+| [03 · Mere exposure](figures/03-mere-exposure.png) | The curve rises as the format grows familiar and then flattens. The example concerns recognizing the *kind* of video. | Does the audience recognize the situation from the information already visible? |
 | [04 · Predictive processing](figures/04-predictive-processing.png) | The observed path breaks away from the dotted prediction. The lower chart shows a short spike at that exact moment. | Pause immediately before the reveal. What would a viewer predict? Resume. What did they learn from the difference? |
 | [05 · Buldak thumbnails](figures/05-buldak-thumbnails.png) | On the left, a hand holds the sauce packet above noodles and the overlay hints at a previous mistake. On the right, sauce pours into a branded cup. The images display 30.7M and 12.2M views respectively. | Cover each view count. What does each image communicate on its own? What extra question does the first caption give the viewer? A screenshot cannot tell you which detail caused a view. |
 | [06 · Information gap](figures/06-information-gap.png) | Curiosity peaks partway between total confusion and already knowing the answer. | Ask a reader to finish “I know ___ and I want to find out ___.” Supply the missing context if the first blank is empty. |
