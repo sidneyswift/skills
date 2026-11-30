@@ -1,0 +1,4 @@
+interface:
+  display_name: "Addictive Storytelling"
+  short_description: "Turn a marketing brief into a story people finish"
+  default_prompt: "Use $addictive-storytelling to turn my brief into a finished marketing piece with a clear hook, credible proof, and a satisfying payoff."
