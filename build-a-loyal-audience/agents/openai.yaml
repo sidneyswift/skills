@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build a Loyal Audience"
+  short_description: "Give viewers a reason to recognize you and return"
+  default_prompt: "Use $build-a-loyal-audience to revise this post so viewers have a reason to come back for the next one."
