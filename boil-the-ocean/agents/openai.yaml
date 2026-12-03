@@ -1,4 +1,4 @@
 interface:
   display_name: "Boil the Ocean"
-  short_description: "Rethink the effort and deliver the highest-value result"
+  short_description: "Take on the ambitious version and see it through"
   default_prompt: "Use $boil-the-ocean to do the version of this task I would usually call too ambitious and show me how you checked it."
