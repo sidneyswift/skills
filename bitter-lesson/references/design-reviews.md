@@ -6,7 +6,7 @@ These are hypothetical review questions. Use them to examine a mechanism in the 
 
 Look at what the person corrected. An avatar, a particular topic, and a cut in the second shot may all have belonged to the first brief. The recurring creative job might be to earn attention, sustain interest through the middle, and deliver a payoff. Give the next brief room to use a demonstration, a continuous performance, a graphic, or a treatment the library has never seen.
 
-Try two unlike briefs. Let the agent consult references, research beyond them, and propose a new treatment. Compare the concepts with the current workflow before paying to render them. Can the intended viewer explain the payoff? How much direction did the editor have to repeat? A reviewer’s preference is evidence about the brief and the reviewer. A claim about audience retention needs audience observations.
+First check whether the workflow already researches treatments, makes previews, and logs results. More pitches can multiply the editor’s workload. A larger opportunity is the ability to advance, redirect, or drop a story from its source material before a person has to rescue it. Replay one expensive miss using only evidence available before the cut. Then compare on unlike fresh briefs at the usual review point. Does a relevant past decision help the agent make a better call without burdening the editor or discarding worthwhile stories? Count end-to-end rework, including review time. An editor can judge whether a piece is worth making. A retention claim needs audience observations.
 
 ## Product discovery — “Why do we think anyone has this problem?”
 
