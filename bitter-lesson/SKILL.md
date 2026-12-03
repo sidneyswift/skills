@@ -1,21 +1,38 @@
 ---
 name: bitter-lesson
-description: Apply Rich Sutton’s Bitter Lesson to AI design decisions. Use when choosing between hand-built heuristics and search or learning, reviewing a rule-heavy agent, or deciding whether more compute would improve a system’s answers.
+description: Step back one level when designing or reviewing a system, workflow, agent, swarm, prompt, or skill. Use when people keep supplying answers, correcting outputs, adding exceptions, or asking how a creative, product, sales, or marketing system could discover better approaches. Covers both literal AI search and learning and the broader systems-design analogy.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # The Bitter Lesson
 
-Ask **what could this system discover with more computation that an engineer would otherwise have to specify?** Sutton saw a pattern across chess, Go, speech recognition, and computer vision. Expert shortcuts delivered early gains. Over time, falling compute costs favored methods that could search for solutions or learn representations their designers had never supplied. In Go, for example, self-play taught a system how to value positions that search would encounter. [Rich Sutton, “The Bitter Lesson,” March 13, 2019](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)
+**What is the person repeatedly figuring out for the system, and what would let the system figure it out next time?** Use this question on a working process or a sketch. Come back down one level with a concrete decision about the design.
 
-## Review a design
+Sutton observed that as computation got cheaper, methods that could search or learn overtook AI systems built around expert shortcuts. In Go, self-play could teach a system to value positions its designers had never studied. Applying this idea to teams and workflows is an analogy. A process can improve because someone connects the right record, because a reviewer teaches it something, or because a better question changes the next action. Identify which mechanism you mean. [Rich Sutton, “The Bitter Lesson,” March 13, 2019](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)
 
-1. **Find the judgment hidden in the implementation.** Inspect a representative success or failure when available. Identify a rule, feature, prompt branch, or weight that encodes someone’s guess about a good answer. Keep the requirements that define a valid answer, such as the legal moves of a game. If the specification already determines the answer exactly, a direct implementation can settle the decision.
-2. **Describe a way to discover the answer.** For search, name the candidates, how to generate them, and how to recognize a better one. For learning, name the experience or examples, the feedback, and what changes as a result. Identify what another unit of computation buys, such as evaluating another feasible plan or training on another batch of outcomes. Check whether the scoring signal rewards the result the user actually wants.
-3. **Test the tradeoff.** Start with the strongest practical baseline, including the existing rules. Compare on the same unseen, representative cases at today’s budget. Where feasible, vary one compute budget across at least two levels and track quality alongside the limiting cost or latency. Identify bottlenecks such as missing labels or a scorer that cannot distinguish candidates. If evidence is missing, propose the smallest comparison that could change the decision and label the expected gain as a hypothesis.
-4. **Make the call for the user’s time horizon.** Say what to ship or investigate, what evidence supports it, and what result would change your recommendation. Account for the engineering time spent maintaining exceptions as well as the cost of running or training the alternative. A useful shortcut can stay while the team measures where it stops helping.
+## Step back from the artifact
 
-## Example
+For a working system, trace one real case from request to the decision or experience it was meant to improve. Find the moment someone supplied a missing fact, invented an option, overruled a score, or explained the purpose again. For a planned system, walk a plausible case through the proposed handoffs. Mark assumed interventions and outcomes so they can be checked in a pilot.
 
-A warehouse planner always visits the nearest unfilled pick next. Forklift access rules define which routes are feasible. “Nearest next” is a guess about which feasible route will finish fastest. Keep it as the baseline and as the first candidate. Give search a budget to swap stops, discard infeasible routes, and score the rest by estimated completion time. Replay held-out shifts with a small and a larger search budget. Check predicted savings against observed travel times before trusting the scorer. Keep the current planner if the gain fails to justify the extra planning delay.
+Restate the job independently of today's artifact or org chart. Who needs what outcome, by when? Try a different brief, customer, product, or source. Which parts should travel? Which were choices for the first case? If a weekly report already writes itself, the remaining problem might be getting an exception to the buyer before the order closes.
+
+## Decide where the judgment belongs
+
+- **An authoritative fact or binding rule.** Retrieve the current record under the right access, or implement the exact rule directly. Keep budgets, rights, permissions and consequential approvals with their owners.
+- **A guess about what works.** Keep the expert’s shortcut as a baseline, a candidate, or a starting example. Let the system find, invent, or combine alternatives. A library can grow. One approved treatment can express a preference for one brief.
+- **A choice only a person can make.** Give the decision-maker the evidence, the tradeoff, and a way to resume the work after the choice. Capture what they preferred and why, with enough context to tell where it applies again.
+
+## Design the next attempt
+
+**Literal application.** For search, specify the candidates, how to generate them, and how to tell which is better. For learning, specify the experience, feedback, and what gets updated. Say what an extra unit of computation or a stronger model could improve with the same instructions. Compare with the strongest current approach on the same unseen cases. Where feasible, vary the compute budget and measure quality, cost, and latency.
+
+When reviewing agents or prompts, try giving a capable generalist the objective, constraints, and access to relevant evidence. Compare what it discovers with the prescribed sequence. A separate role earns its place when it brings something useful, such as independent evidence, a different capability, or a check that can reject an answer.
+
+**Systems analogy.** Pick one recurring intervention and show what happens on the next case. Who or what can obtain the missing evidence? Which options can it explore? Who judges the result? Where will the evidence and its limits be kept? Show how a finding changes the next choice, opens a different question, or stops the work. Sometimes the best change is deleting a handoff. Adding workers or logging feedback earns its cost only if it changes a decision someone cares about.
+
+Use either lens or both where they explain the case. For [examples across creative, product, sales, and marketing](references/design-reviews.md), choose the closest decision and adapt the reasoning.
+
+## Make the call
+
+Recommend what to keep, change, or try first. State the human work it addresses and the smallest comparison that could change your mind. Use a fresh brief, a held-out case, or a bounded pilot. Look at the downstream outcome and the human attention required. Count what remains unknown, including missing outcomes and biased feedback. If the current approach wins inside the actual constraints, say so.
