@@ -1,4 +1,4 @@
 interface:
   display_name: "The Bitter Lesson"
   short_description: "Find system changes worth their cost at scale"
-  default_prompt: "Use $bitter-lesson to find a substantial improvement to this system. What becomes possible, what would it cost, and when should we keep the current design?"
+  default_prompt: "Use $bitter-lesson to review this system against its goal. What did we actually learn, and which design is worth testing next?"
