@@ -19,7 +19,7 @@ npx skills add sidneyswift/skills
 | Skill | Description |
 | --- | --- |
 | [skills](./skills/) | The gateway to Sidney's favorite skill collections: Matt Pocock, Addy Osmani, Cloudflare Security Audit, Google's Elephant-Goldfish Model, pstack, gstack, and Compound Engineering. Install the catalog using each source's supported route, update it, or add another find. [Download v0.1.0](./packages/skills-v0.1.0.zip). |
-| [boil-the-ocean](./boil-the-ocean/) | Take on the work you scaled back because it would take a team too long. Deliver the most valuable complete result and show how you checked it. [Download v0.2.0](./packages/boil-the-ocean-v0.2.0.zip). |
+| [boil-the-ocean](./boil-the-ocean/) | Reconsider what an agent can accomplish for you and choose the path that creates the most value. [Download v0.3.0](./packages/boil-the-ocean-v0.3.0.zip). |
 | [addictive-storytelling](./addictive-storytelling/) | Turn a marketing brief into a story people can follow, finish, and retell. Includes Tuan Le’s five stages, channel workflows, and a blank storyboard. [Download v0.2.0](./packages/addictive-storytelling-v0.2.0.zip). |
 | [build-a-loyal-audience](./build-a-loyal-audience/) | Apply Tuan Le’s eight cognitive biases to help viewers recognize your work, contribute to a series, and come back for the next installment. [Download v0.1.0](./packages/build-a-loyal-audience-v0.1.0.zip). |
 | [write-viral-hooks](./write-viral-hooks/) | Draft three openings for a social post and choose the promise the piece can deliver, using Jay Yang’s hook-writing method. [Download v0.1.0](./packages/write-viral-hooks-v0.1.0.zip). |

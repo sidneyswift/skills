@@ -17,7 +17,7 @@ that skill.
 
 ## Skills
 
-- [Boil the Ocean](./boil-the-ocean/SKILL.md) applies Sidney Swift’s principle to work that once seemed too ambitious, directing the agent to deliver the highest-value outcome it can and verify the result.
+- [Boil the Ocean](./boil-the-ocean/SKILL.md) applies Sidney Swift’s principle to work that once seemed too ambitious, with value judged by what the user gets from the finished work and what it enables them to do.
 - [Addictive Storytelling](./addictive-storytelling/SKILL.md) teaches story-driven marketing across six formats and includes channel workflows, a visual atlas, and a blank storyboard.
 - [Build a Loyal Audience](./build-a-loyal-audience/SKILL.md) adapts Tuan Le’s eight cognitive biases into edits for individual posts and recurring series.
 - [Write Viral Hooks](./write-viral-hooks/SKILL.md) adapts Jay Yang’s method for drafting and comparing opening lines and learning from a writer’s published posts.
