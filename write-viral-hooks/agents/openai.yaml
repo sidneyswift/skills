@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Viral Hooks"
+  short_description: "Draft and compare opening lines for social posts"
+  default_prompt: "Use $write-viral-hooks to draft three openings for my post and pick the one its reader has the best reason to keep reading."
