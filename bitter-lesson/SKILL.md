@@ -1,46 +1,35 @@
 ---
 name: bitter-lesson
-description: Review an existing or planned system for a substantial change in what it can achieve. Use when people keep supplying answers, adding exceptions, or asking whether AI search, learning, or a workflow redesign will improve outcomes enough to justify the friction.
+description: Find material improvements to an existing or planned system using Rich Sutton’s Bitter Lesson. Use for repeated human intervention, a workflow that scales poorly, or a disappointing experiment when the underlying objective still matters.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # The Bitter Lesson
 
-**What important result is out of reach today, and what would let the system achieve it repeatedly?** A useful clue is a person who keeps supplying the same missing judgment. The answer may also be a new capability the current process never attempts.
+**What important result is out of reach, and what could the system discover that would put it within reach?** The current workflow is one candidate. If you started today with the same objective and constraints, would you build it this way?
 
-Sutton observed that as computation got cheaper, methods that could search or learn overtook AI systems built around expert shortcuts. In Go, self-play could teach a system to value positions its designers had never studied. Applying this idea to teams and workflows is an analogy. A process can improve because someone connects the right record, because a reviewer teaches it something, or because a better question changes the next action. Identify which mechanism you mean. [Rich Sutton, “The Bitter Lesson,” March 13, 2019](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)
+Sutton observed that falling compute costs favored methods that could search for solutions or learn from experience. In Go, for instance, self-play taught systems to value positions their designers had never studied. Applying the idea to an organization is an analogy. Name the mechanism by which another attempt, better evidence, or more computation could improve a real decision. [Rich Sutton, “The Bitter Lesson,” March 13, 2019](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)
 
-## Step back from the artifact
+## Recover the objective
 
-For a working system, trace one real case from request to the decision or experience it was meant to improve. Find the moment someone supplied a missing fact, invented an option, overruled a score, or explained the purpose again. For a planned system, walk a plausible case through the proposed handoffs. Mark assumed interventions and outcomes so they can be checked in a pilot.
+Trace one case from the user's request to the outcome they care about. In a plan, walk a plausible case through the proposed handoffs and identify what remains speculative. Find a consequential decision that a person had to rescue, an opportunity nobody saw, or a constraint that sets the ceiling.
 
-Restate the job independently of today's artifact or org chart. Who needs what outcome, by when? Try a different brief, customer, product, or source. Which parts should travel? Which were choices for the first case? If a weekly report already writes itself, the remaining problem might be getting an exception to the buyer before the order closes.
+Preserve the user's ambition in their terms. When you introduce a measure, label it as a candidate and ask what a design could sacrifice while scoring well on it. For instance, a team could finish more work per editor-hour by choosing safer ideas. If originality matters, the editor must still have a way to recognize a better, riskier idea. Resolve consequential ambiguity from available evidence or state the assumption.
 
-## Decide whether the opportunity is big enough
+## Search for a better mechanism
 
-Start with the strongest version of the current system, including what it already does and the cost of leaving it alone. If the proposed change worked perfectly, how much of the real problem could it remove? Could a different design eliminate a recurring job, prevent an expensive failure, reach a decision while someone can act, or make a valuable result possible for the first time? Examine the assumption that limits the whole system before optimizing an individual step.
+Compare the strongest current approach with a materially different way to achieve the objective. Look for a binding constraint. Removing a handoff, exposing an authoritative record, changing when a decision is made, or trying a general-purpose agent with the right evidence may open a different path. If the bottleneck is uncertain, consider rival explanations and choose the observation that would distinguish them.
 
-Use the actual workload and consequences to judge scale. For a proposed review on every run, compare the frequency and cost of preventable failures with the review time on **all** runs, setup, upkeep, and shifted work. Small per-case gains can add up at high volume. For a claim that the system gets *better* with use, trace what one run leaves behind, how a later run finds it, and which decision changes without another human correction. A growing archive alone establishes no gain. Use ranges or name the missing observation when the economics are unknown.
+- **Search or learning in AI.** Identify what can vary, how alternatives are generated, what signal distinguishes a better result, and what an extra unit of compute buys. For learning, name the experience and what gets updated. Compare on the same unseen cases under realistic cost and latency. Check that a more capable model has room to discover a solution beyond the workflow's examples.
+- **Learning across a workflow.** Follow one correction or observation into a later, different case. Who can retrieve it, in what context, and which choice can they change on their own? Human preferences can be local to one brief. Preserve exact rules, permissions, and decisions for which a person is accountable.
 
-## Decide where the judgment belongs
+Estimate the upside if the mechanism worked perfectly. Compare that with implementation, upkeep, and extra attention on *every* run. A small change at high volume can matter. A cheap test can investigate an ambitious design. For domain-specific illustrations, see [four design reviews](references/design-reviews.md).
 
-- **An authoritative fact or binding rule.** Retrieve the current record under the right access, or implement the exact rule directly. Keep budgets, rights, permissions and consequential approvals with their owners.
-- **A guess about what works.** Keep the expert’s shortcut as a baseline, a candidate, or a starting example. Let the system find, invent, or combine alternatives. A library can grow. One approved treatment can express a preference for one brief.
-- **A choice only a person can make.** Give the decision-maker the evidence, the tradeoff, and a way to resume the work after the choice. Capture what they preferred and why, with enough context to tell where it applies again.
+## Interpret the evidence and act
 
-## Design the next attempt
+Read each experiment literally. What actually varied? What was observed? Would the test have detected the improvement that matters? When the proposal under review differs from the intervention tried, name both and say which decision is still open. Equal intermediate outputs settle only the measured comparison.
 
-**Literal application.** For search, specify the candidates, how to generate them, and how to tell which is better. For learning, specify the experience, feedback, and what gets updated. Say what an extra unit of computation or a stronger model could improve with the same instructions. Compare with the strongest current approach on the same unseen cases. Where feasible, vary the compute budget and measure quality, cost, and latency.
+Decide separately whether to use the proposed change today and whether the system meets the objective. When a tactic disappoints and a material gap remains, use the result to narrow the search. Try a different mechanism at the point where the outcome is decided. Name who can judge success and what they would need to see. If a safe, in-scope replay or comparison can answer the question now, carry it out. Otherwise specify the next decision, the evidence needed, and what would change your recommendation. Keep the working baseline available during exploration.
 
-When reviewing agents or prompts, try giving a capable generalist the objective, constraints, and access to relevant evidence. Compare what it discovers with the prescribed sequence. A separate role earns its place when it brings something useful, such as independent evidence, a different capability, or a check that can reject an answer.
-
-**Systems analogy.** Pick one recurring intervention and show what happens on the next case. Who or what can obtain the missing evidence? Which options can it explore? Who judges the result? Where will the evidence and its limits be kept? Show how a finding changes the next choice, opens a different question, or stops the work. Sometimes the best change is deleting a handoff. Adding workers or logging feedback earns its cost only if it changes a decision someone cares about.
-
-Use either lens or both where they explain the case. For [examples across creative, product, sales, and marketing](references/design-reviews.md), choose the closest decision and adapt the reasoning.
-
-## Make the call
-
-Give a verdict on the proposed change. Recommend adoption only when the evidence supports a material net benefit. If a substantially better capability is plausible, test the cheapest part that could disprove it. Set the adoption and stop conditions in units that matter to the user, such as an entire rewrite avoided or a buyer reached in time, with quality preserved. Use an existing decision point when possible. If both approaches make the same decision at comparable quality and cost, count that as zero demonstrated lift. A different recommendation in a replay establishes that the decision can change. Fresh cases and downstream observations show whether changing it helps.
-
-When the upside is small, or every credible alternative costs more than it returns, recommend keeping the system as it is. Explain what evidence would reopen the decision. Deliver this judgment in the user's requested format without imposing a new recurring review.
+Recommend adoption when a material net benefit is supported. Close the broader search when the baseline meets the user’s goal, a credible bound makes the remaining opportunity immaterial, or further investigation would cost more than it could change. If evidence or authority runs out first, say which question remains open. Use the user's existing decision point wherever possible.
