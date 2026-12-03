@@ -18,6 +18,7 @@ that skill.
 ## Skills
 
 - [Addictive Storytelling](./addictive-storytelling/SKILL.md) teaches story-driven marketing across six formats and includes channel workflows, a visual atlas, and a blank storyboard.
+- [The Bitter Lesson](./bitter-lesson/SKILL.md) guides AI design reviews through a comparison of hand-built heuristics, search, and learning under realistic compute budgets.
 - `/design-inspiration/`: Mines curated design references to break creative blocks.
 - `/ecosystem-mapping/`: Maps surrounding friction into a reinforcing product ecosystem.
 - `/finding-unknowns/`: Surfaces requirement gaps before implementation.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "The Bitter Lesson"
+  short_description: "Test when search or learning can beat hand-built rules"
+  default_prompt: "Use $bitter-lesson to review this design and propose the smallest test that would change what we ship."
