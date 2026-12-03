@@ -18,7 +18,7 @@ that skill.
 ## Skills
 
 - [Addictive Storytelling](./addictive-storytelling/SKILL.md) teaches story-driven marketing across six formats and includes channel workflows, a visual atlas, and a blank storyboard.
-- [The Bitter Lesson](./bitter-lesson/SKILL.md) applies Sutton’s search and learning principle to AI and, by analogy, to the design of workflows. It traces a recurring human intervention to a design change and a test on the next case.
+- [The Bitter Lesson](./bitter-lesson/SKILL.md) applies Sutton’s search and learning principle to AI and, by analogy, to workflows. It tests whether a proposed capability changes downstream outcomes enough to justify its total cost, including human attention.
 - `/design-inspiration/`: Mines curated design references to break creative blocks.
 - `/ecosystem-mapping/`: Maps surrounding friction into a reinforcing product ecosystem.
 - `/finding-unknowns/`: Surfaces requirement gaps before implementation.

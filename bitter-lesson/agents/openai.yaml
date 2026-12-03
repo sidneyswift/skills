@@ -1,4 +1,4 @@
 interface:
   display_name: "The Bitter Lesson"
-  short_description: "Step back and rethink where a system needs human judgment"
-  default_prompt: "Use $bitter-lesson to step back one level on this system. Where do people keep supplying the answer, and what design would help the next case?"
+  short_description: "Find system changes worth their cost at scale"
+  default_prompt: "Use $bitter-lesson to find a substantial improvement to this system. What becomes possible, what would it cost, and when should we keep the current design?"
