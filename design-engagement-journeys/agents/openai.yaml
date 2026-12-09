@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Engagement Journeys"
+  short_description: "Improve first value, repeat use, and sharing"
+  default_prompt: "Use $design-engagement-journeys to find where people lose momentum, design a concrete improvement, and define how to measure it."
