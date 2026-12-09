@@ -19,6 +19,7 @@ that skill.
 
 - [Boil the Ocean](./boil-the-ocean/SKILL.md) applies Sidney Swift’s principle to work that once seemed too ambitious, with value judged by what the user gets from the finished work and what it enables them to do.
 - [Addictive Storytelling](./addictive-storytelling/SKILL.md) teaches story-driven marketing across six formats and includes channel workflows, a visual atlas, and a blank storyboard.
+- [Design Engagement Journeys](./design-engagement-journeys/SKILL.md) adapts J.B.’s six levers into a journey audit with design changes and tests for each stage.
 - [Build a Loyal Audience](./build-a-loyal-audience/SKILL.md) adapts Tuan Le’s eight cognitive biases into edits for individual posts and recurring series.
 - [Write Viral Hooks](./write-viral-hooks/SKILL.md) adapts Jay Yang’s method for drafting and comparing opening lines and learning from a writer’s published posts.
 - [The Bitter Lesson](./bitter-lesson/SKILL.md) applies Sutton’s search and learning principle to AI and, by analogy, to workflows. It ties each result to the intervention tested and uses the remaining gap to decide whether to adopt, keep exploring, or stop.
