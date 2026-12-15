@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fewer and Faster"
+  short_description: "Measure and reduce application performance costs"
+  default_prompt: "Use $fewer-and-faster to measure this application's bottleneck, make a targeted improvement, and verify it against an explicit performance goal."

@@ -26,6 +26,7 @@ that skill.
 - `/design-inspiration/`: Mines curated design references to break creative blocks.
 - `/ecosystem-mapping/`: Maps surrounding friction into a reinforcing product ecosystem.
 - `/finding-unknowns/`: Surfaces requirement gaps before implementation.
+- `/fewer-and-faster/`: Applies John Nunemaker's measurement-led application performance loop, with comparable before/after evidence and correctness checks.
 - `/spec-goals/`: Turns durable objectives into evidence-based Codex `/goal` specifications.
 - `/gauntlet-loop/`: Runs repeated build-and-critique quality loops.
 - `/graph-max/`: Converts drawn workflow graphs into multi-agent scripts.
