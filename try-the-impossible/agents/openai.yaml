@@ -1,0 +1,4 @@
+interface:
+  display_name: "Try the Impossible"
+  short_description: "Dream up ambitious challenges and try the one I pick"
+  default_prompt: "Use $try-the-impossible to list the most unreasonably ambitious, potentially impossible tasks you can think of performing, then let me pick one for you to try."
