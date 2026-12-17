@@ -1,0 +1,4 @@
+interface:
+  display_name: "First Principles Thinking"
+  short_description: "Separate facts from assumptions and rebuild the answer"
+  default_prompt: "Use $first-principles to rethink this problem, challenge the assumption that matters most, and show me what to do next."
