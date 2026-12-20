@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edit Video"
+  short_description: "Cut footage, shape pacing and review picture and sound"
+  default_prompt: "Use $edit-video to recut this sequence so the action and sound carry across cuts, then check the exported video."
