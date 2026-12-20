@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Video Content"
+  short_description: "Choose what to film and what to test in the next video"
+  default_prompt: "Use $plan-video-content to choose the strongest idea from these audience questions, plan the shoot, and decide what to measure afterward."
