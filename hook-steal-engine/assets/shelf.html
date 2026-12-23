@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Hook shelf</title>
+    <style>
+      :root {
+        --paper: #f5f4ed;
+        --ink: #1d2923;
+        --muted: #59635c;
+        --line: #d9dcd1;
+        --white: #fffef9;
+        --green: #13533b;
+        --lime: #def58e;
+        --mono: ui-monospace, "SF Mono", Consolas, monospace;
+        --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        font: 16px/1.45 "Helvetica Neue", Helvetica, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+      }
+      body {
+        margin: 0;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      summary,
+      select {
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      button {
+        padding: 0;
+        background: none;
+        border: none;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #2e8469;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure,
+      ol {
+        margin: 0;
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        vertical-align: middle;
+      }
+      button,
+      .inline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+      }
+      button:hover,
+      summary:hover,
+      a:hover {
+        color: var(--green);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .wrap {
+        width: min(1350px, 94%);
+        margin: auto;
+      }
+      .bar,
+      .row,
+      .tools,
+      .tabs,
+      .chips,
+      .actions,
+      .metrics,
+      .brand,
+      .filter,
+      .search,
+      .sort,
+      .flash {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .row,
+      .bar,
+      .tools {
+        justify-content: space-between;
+      }
+      .bar {
+        padding: 21px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        font-weight: 650;
+        letter-spacing: -0.55px;
+        font-size: 17px;
+        gap: 10px;
+      }
+      .logo {
+        width: 32px;
+        height: 32px;
+      }
+      .eyebrow,
+      .tag,
+      .small,
+      .index {
+        font: 500 11px/1.45 var(--mono);
+        letter-spacing: 0.075em;
+        text-transform: uppercase;
+      }
+      .tag {
+        display: inline-flex;
+        padding: 4px 8px;
+        border-radius: 4px;
+        letter-spacing: 0.04em;
+        background: #ebeade;
+        color: var(--muted);
+      }
+      .tag.demo {
+        color: #713917;
+        background: #ffdfb1;
+      }
+      .primary,
+      .outline,
+      .icon,
+      .subtle,
+      .chip,
+      .tab {
+        border-radius: 8px;
+        font-weight: 550;
+        font-size: 14px;
+        min-height: 40px;
+        padding: 9px 15px;
+        line-height: 1.2;
+      }
+      .primary {
+        background: var(--green);
+        color: #fff;
+      }
+      .primary:hover {
+        background: #0a3f2a;
+        color: #fff;
+      }
+      .outline,
+      .icon,
+      .chip {
+        border: 1px solid var(--line);
+        background: var(--white);
+      }
+      .outline:hover,
+      .icon:hover,
+      .chip:hover {
+        border-color: #6c8570;
+      }
+      .icon {
+        padding: 0;
+        width: 37px;
+        min-height: 37px;
+        flex-shrink: 0;
+      }
+      .subtle {
+        color: var(--muted);
+        padding: 8px 4px;
+      }
+      .subtle:hover {
+        text-decoration: underline;
+      }
+      .icon[aria-pressed="true"] {
+        background: var(--lime);
+        border-color: #bbd86f;
+        color: var(--green);
+      }
+      .star[aria-pressed="true"] svg {
+        fill: currentColor;
+      }
+      .hero {
+        padding: 38px 0 29px;
+        align-items: flex-end;
+        flex-wrap: wrap;
+      }
+      .hero h1 {
+        font: normal clamp(54px, 6.4vw, 89px) / 0.99 var(--serif);
+        letter-spacing: -0.064em;
+        overflow-wrap: anywhere;
+      }
+      .hero .small {
+        margin-top: 14px;
+        color: var(--muted);
+      }
+      .tabs {
+        gap: 4px;
+        background: #e7e9df;
+        border-radius: 10px;
+        padding: 4px;
+      }
+      .tab {
+        color: #48584c;
+        min-height: 38px;
+      }
+      .tab[aria-pressed="true"] {
+        color: var(--ink);
+        background: var(--white);
+        box-shadow: 0 1px 3px #0e271921;
+      }
+      .counter {
+        font: 12px var(--mono);
+        margin-left: 4px;
+        opacity: 0.8;
+      }
+      .tools {
+        margin-bottom: 24px;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .chips {
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        min-height: 36px;
+        font-size: 13px;
+        padding: 7px 13px;
+        border-radius: 28px;
+        background: transparent;
+      }
+      .chip[aria-pressed="true"] {
+        color: white;
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+      .filter {
+        gap: 10px;
+      }
+      .search,
+      .sort {
+        border: 1px solid #cbd0c5;
+        background: var(--white);
+        border-radius: 8px;
+        min-height: 40px;
+        padding: 0 12px;
+        gap: 8px;
+        font-size: 14px;
+      }
+      .search svg {
+        color: var(--muted);
+      }
+      .search input,
+      .sort select {
+        background: none;
+        border: 0;
+        height: 38px;
+        padding: 0;
+      }
+      .search input {
+        width: 183px;
+        min-width: 0;
+      }
+      .sort select {
+        max-width: 160px;
+      }
+      .search:focus-within,
+      .sort:focus-within {
+        border-color: var(--green);
+      }
+      .search input:focus,
+      .sort select:focus {
+        outline: none;
+      }
+      #cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+      }
+      article {
+        overflow: hidden;
+        background: var(--white);
+        border-radius: 15px;
+        border: 1px solid var(--line);
+        box-shadow: 0 2px 2px #20291904;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .head,
+      .body {
+        padding: 21px 23px;
+      }
+      .head {
+        padding-bottom: 19px;
+      }
+      .head .row {
+        align-items: flex-start;
+      }
+      .head h2 {
+        font-size: clamp(23px, 2.05vw, 31px);
+        font-weight: 600;
+        line-height: 1.12;
+        letter-spacing: -0.042em;
+        margin: 9px 0;
+      }
+      .head .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--green);
+        flex-wrap: wrap;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        background: #79a38b;
+        display: inline-block;
+        border-radius: 50%;
+      }
+      .checklist {
+        background: #be662d;
+      }
+      .builder {
+        background: #6864ac;
+      }
+      .teardown {
+        background: #d09b07;
+      }
+      .meta {
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .meta a,
+      .meta b {
+        font-weight: 550;
+        color: var(--ink);
+      }
+      .meta svg {
+        height: 13px;
+        width: 13px;
+      }
+      .meta a {
+        text-decoration: none;
+        gap: 2px;
+      }
+      .meta a:hover {
+        text-decoration: underline;
+      }
+      .family {
+        letter-spacing: 0;
+        text-transform: none;
+        font: 13px "Helvetica Neue", Helvetica, sans-serif;
+        color: var(--muted);
+      }
+      .meta .field:before {
+        content: "·";
+        margin-right: 8px;
+      }
+      .family:before {
+        content: "/";
+        color: #9ea698;
+        margin-right: 8px;
+      }
+      .film {
+        background: #202823;
+        color: #fafcf5;
+        position: relative;
+      }
+      .reel {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 13px 14px 9px;
+        scroll-snap-type: x proximity;
+        scroll-padding: 14px;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #7c9281 #202823;
+      }
+      .reel figure {
+        flex: none;
+        scroll-snap-align: start;
+        max-width: 100%;
+      }
+      .reel img {
+        display: block;
+        height: clamp(175px, 15.5vw, 228px);
+        max-width: 100%;
+        object-fit: contain;
+        background: #141b16;
+        border-radius: 3px;
+      }
+      .index {
+        padding: 7px 1px 0;
+        color: #c2cabb;
+        font-size: 11px;
+        letter-spacing: 0.035em;
+        text-transform: none;
+      }
+      .arrows {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 0 13px 9px;
+        margin-top: 0;
+      }
+      .arrows .index {
+        margin-right: auto;
+        padding: 0 1px;
+        font-size: 10px;
+        text-transform: uppercase;
+      }
+      .arrows button {
+        background: #34433a;
+        color: #fff;
+        width: 30px;
+        height: 30px;
+        min-height: 30px;
+        border: 1px solid #5a685e;
+        border-radius: 50%;
+      }
+      .arrows button:disabled {
+        color: #87968c;
+        cursor: default;
+      }
+      .absent {
+        padding: 22px 23px;
+        background: #eeefe7;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .metrics {
+        flex-wrap: wrap;
+        gap: 13px 20px;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      .metric {
+        gap: 6px;
+        font-weight: 550;
+      }
+      .metric svg {
+        width: 17px;
+        height: 17px;
+        color: #536057;
+      }
+      .mult {
+        font: 600 12px var(--mono);
+        border-radius: 5px;
+        background: #ecefe8;
+        color: #56625a;
+        padding: 4px 6px;
+        letter-spacing: -0.035em;
+      }
+      .high {
+        background: #075a3c;
+        color: white;
+      }
+      .good {
+        background: #def2d1;
+        color: #21542e;
+      }
+      .low {
+        background: #ffe2d4;
+        color: #8c4024;
+      }
+      .familyCount {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .familyCount.strong {
+        background: var(--lime);
+        padding: 4px 7px;
+        border-radius: 5px;
+        color: #27451f;
+      }
+      .baseline {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      .baseline summary {
+        display: list-item;
+        width: fit-content;
+      }
+      .baseline p {
+        margin: 5px 0;
+      }
+      .proof {
+        font-size: 15px;
+        line-height: 1.5;
+        margin: 15px 0;
+        color: #344339;
+      }
+      .builderBox {
+        border-top: 1px solid var(--line);
+        margin-top: 18px;
+        padding-top: 18px;
+      }
+      .builderBox .eyebrow,
+      .examples .eyebrow {
+        font-weight: 600;
+        color: var(--green);
+      }
+      .hook {
+        margin: 12px 0 16px;
+        font: normal 24px/1.75 var(--serif);
+        letter-spacing: -0.02em;
+      }
+      .hook input {
+        font: inherit;
+        letter-spacing: inherit;
+        width: var(--w);
+        max-width: 100%;
+        min-width: min(4ch, 100%);
+        height: 1.46em;
+        line-height: 1.35;
+        color: var(--green);
+        background: #eef4e3;
+        border: 0;
+        border-bottom: 1.5px solid #8aa786;
+        border-radius: 4px 4px 0 0;
+        padding: 0 5px;
+      }
+      .hook input::placeholder {
+        color: #42614b;
+        font-style: italic;
+        opacity: 1;
+      }
+      .copy {
+        min-height: 30px;
+        font-size: 13px;
+        padding: 0 8px;
+      }
+      .copy svg {
+        width: 14px;
+      }
+      .live {
+        color: #31513d;
+        font-size: 14px;
+        padding: 9px 12px;
+        border-left: 2px solid #7aa180;
+        margin-bottom: 13px;
+      }
+      .examples {
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .examples summary {
+        padding: 15px 0;
+        font-weight: 550;
+      }
+      .examples ol {
+        padding: 0 0 6px 24px;
+      }
+      .examples li {
+        padding: 0 0 8px 5px;
+      }
+      .examples li::marker {
+        font: 12px var(--mono);
+        color: var(--green);
+      }
+      .note {
+        margin: 4px 0 17px;
+        font-size: 14px;
+      }
+      .note b {
+        font-weight: 600;
+      }
+      .tail {
+        gap: 8px;
+        border-top: 1px solid var(--line);
+        padding-top: 15px;
+      }
+      .tail .subtle {
+        font-size: 13px;
+      }
+      .tail .subtle:hover,
+      .danger {
+        color: #963f24;
+      }
+      .queue[aria-pressed="true"] {
+        background: var(--lime);
+        border-color: #bfdd80;
+        color: #193f2c;
+      }
+      .flash,
+      .empty {
+        border: 1px solid #c4d9b0;
+        background: #edf5de;
+        border-radius: 10px;
+        margin-bottom: 18px;
+        padding: 13px 17px;
+        font-size: 14px;
+        justify-content: space-between;
+      }
+      .flash button {
+        white-space: nowrap;
+        text-decoration: underline;
+        font-weight: 600;
+      }
+      .empty {
+        padding: 55px 20px;
+        text-align: center;
+      }
+      .empty h2 {
+        font: 32px var(--serif);
+        margin-bottom: 14px;
+      }
+      .empty p {
+        margin-bottom: 15px;
+      }
+      footer {
+        padding: 25px 0 40px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      dialog {
+        width: min(490px, 94vw);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: var(--white);
+        padding: 25px;
+        color: var(--ink);
+        box-shadow: 0 24px 95px #1b2c2166;
+      }
+      dialog::backdrop {
+        background: #17291bc2;
+      }
+      dialog h3 {
+        font: 33px/1.1 var(--serif);
+        letter-spacing: -0.045em;
+      }
+      dialog p {
+        margin: 15px 0;
+        font-size: 15px;
+      }
+      dialog textarea {
+        display: block;
+        margin: 12px 0;
+        width: 100%;
+        border-radius: 8px;
+        padding: 12px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        font: 13px/1.55 var(--mono);
+        resize: vertical;
+      }
+      dialog .actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 7px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        background: #172b20;
+        border-radius: 9px;
+        max-width: 90%;
+        width: max-content;
+        padding: 12px 18px;
+        z-index: 3;
+        font-size: 14px;
+        box-shadow: 0 4px 22px #0b260e24;
+      }
+      .toast:empty {
+        display: none;
+      }
+      @media (max-width: 1000px) {
+        .tools {
+          align-items: stretch;
+        }
+        .filter {
+          width: 100%;
+        }
+        .search {
+          flex: 1;
+        }
+        .search input {
+          width: 100%;
+        }
+        .head,
+        .body {
+          padding: 17px;
+        }
+        .familyCount {
+          margin-left: 0;
+        }
+        .wrap {
+          width: 95%;
+        }
+        .bar {
+          padding: 16px 0;
+        }
+        #cards {
+          gap: 16px;
+        }
+        .hero {
+          padding: 24px 0;
+          gap: 22px;
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          width: 92%;
+        }
+        #cards {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          gap: 20px;
+          padding: 28px 0 18px;
+        }
+        .head h2 {
+          font-size: 26px;
+        }
+        .reel img {
+          height: clamp(185px, 49vw, 240px);
+        }
+        .brand {
+          font-size: 15px;
+          gap: 6px;
+        }
+        .brand .logo {
+          width: 26px;
+          height: 26px;
+        }
+        .bar .actions {
+          gap: 6px;
+        }
+        .bar .primary {
+          padding: 8px 10px;
+          font-size: 13px;
+        }
+        .bar .tag {
+          font-size: 10px;
+        }
+        .tabs {
+          width: 100%;
+        }
+        .tab {
+          padding: 8px 5px;
+          flex: auto;
+          font-size: 13px;
+        }
+        .tab svg {
+          display: none;
+        }
+        .chips {
+          flex-wrap: wrap;
+          gap: 4px;
+          padding: 2px 0;
+        }
+        .chip {
+          white-space: nowrap;
+          font-size: 12px;
+          padding: 7px 9px;
+        }
+        .tools {
+          gap: 10px;
+          margin-bottom: 17px;
+        }
+        .filter {
+          gap: 6px;
+        }
+        .search,
+        .sort {
+          min-width: 0;
+          font-size: 14px;
+          gap: 4px;
+          padding: 0 8px;
+        }
+        .sort select {
+          width: 129px;
+        }
+        .index {
+          font-size: 10px;
+        }
+        .hook {
+          font-size: 22px;
+        }
+        .metrics {
+          gap: 9px 13px;
+        }
+        .tail .outline {
+          font-size: 13px;
+        }
+        .meta {
+          gap: 6px;
+        }
+        footer {
+          line-height: 1.6;
+        }
+        .bar .subtle {
+          display: none;
+        }
+      }
+      @media (max-width: 460px) {
+        .brand .tag {
+          display: none;
+        }
+        .brand {
+          font-size: 14px;
+        }
+        .bar .primary {
+          font-size: 12px;
+        }
+        .tabs {
+          gap: 1px;
+        }
+        .counter {
+          margin-left: 0;
+        }
+        .tab {
+          gap: 5px;
+        }
+        .sort svg {
+          display: none;
+        }
+        .sort select {
+          width: 115px;
+        }
+        .tab {
+          font-size: 12px;
+        }
+        .tail {
+          flex-wrap: wrap;
+        }
+        .head,
+        .body {
+          padding: 15px;
+        }
+        .small {
+          font-size: 10px;
+        }
+        .hero h1 {
+          font-size: 55px;
+        }
+        .head .eyebrow {
+          font-size: 10px;
+        }
+        .family {
+          font-size: 12px;
+        }
+        .chips {
+          width: 100%;
+          justify-content: space-between;
+          gap: 2px;
+        }
+        .chip {
+          font-size: clamp(10px, 3vw, 12px);
+          padding: 6px 1.7vw;
+        }
+        .chip .more {
+          display: none;
+        }
+        .hero .small {
+          letter-spacing: 0.02em;
+          font-size: 10px;
+        }
+        .tab {
+          font-size: clamp(10px, 3.2vw, 13px);
+        }
+        dialog {
+          padding: 19px;
+        }
+      }
+      @media (max-width: 370px) {
+        .hero .small {
+          max-width: 260px;
+          line-height: 1.7;
+        }
+        .chip {
+          padding: 6px 1.25vw;
+        }
+        .tab {
+          padding: 7px 3px;
+        }
+        .tail .subtle {
+          font-size: 12px;
+        }
+        .tail .outline {
+          padding: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="bar">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" class="logo" aria-hidden="true">
+            <path fill="#203c2d" d="M4 1h18v27H4z" transform="rotate(-12 13 14)" />
+            <path fill="#66a378" d="M10 4h18v27H10z" />
+            <path fill="#d4f473" stroke="#1c432c" d="M14 7h18v27H14z" transform="rotate(10 23 20)" />
+            <path d="m20 14 8 7-10 4z" fill="#1c432c" /></svg
+          >Hook Steal Engine <span id="badge" class="tag"></span>
+        </div>
+        <div class="actions">
+          <button class="subtle" id="help">How it works</button
+          ><button class="primary" id="export">Copy feedback</button>
+        </div>
+      </header>
+      <main>
+        <section class="row hero">
+          <div>
+            <h1 id="title"></h1>
+            <p class="small" id="scope"></p>
+          </div>
+          <div class="tabs" id="tabs" aria-label="Saved views"></div>
+        </section>
+        <section class="tools" aria-label="Find a format">
+          <div class="chips" id="patterns" aria-label="Pattern type"></div>
+          <div class="filter">
+            <label class="search"
+              ><input type="search" id="search" placeholder="Search hooks" aria-label="Search hooks"
+            /></label>
+            <label class="sort"
+              ><select id="sort" aria-label="Sort hooks">
+                <option value="family">Family strength</option>
+                <option value="outlier">Biggest outlier</option>
+                <option value="newest">Newest first</option>
+                <option value="likes">Most likes</option>
+                <option value="comments">Most comments</option>
+              </select></label
+            >
+          </div>
+        </section>
+        <div class="flash" id="warning" hidden>
+          Local storage is unavailable. Copy your feedback before closing the page.
+        </div>
+        <div id="hidden" class="flash" hidden>
+          <span></span><button id="undo">Undo last hide</button>
+        </div>
+        <section id="cards" aria-label="Hook cards"></section>
+        <section id="empty" hidden class="empty">
+          <h2>No matching hooks</h2>
+          <p></p>
+          <button id="reset" class="outline">Clear filters</button>
+        </section>
+      </main>
+      <footer>
+        Edits stay in this browser. Copy feedback and paste it into your chat before the next refresh.
+        Nothing is posted.
+      </footer>
+    </div>
+    <dialog id="modal" aria-labelledby="dialogTitle">
+      <div class="row">
+        <h3 id="dialogTitle"></h3>
+        <button class="icon" id="close" aria-label="Close">×</button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <div class="toast" role="status" aria-live="polite" id="toast"></div>
+    <script type="application/json" id="payload">
+      __PAYLOAD__
+    </script>
+    <script>
+      "use strict";
+      const $ = (selector) => document.querySelector(selector);
+      const data = JSON.parse($("#payload").textContent);
+      const cards = data.cards;
+      const storageKey = "hook-shelf/" + data.shelf + "/" + data.revision;
+      const paths = {
+        star: "m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.6 6.5-.9z",
+        heart:
+          "M20 5.4A5.45 5.45 0 0 0 12 6a5.45 5.45 0 0 0-8-.6c-5 5.2 1.3 10.7 8 15 6.7-4.3 13-9.8 8-15Z",
+        comment: "M21 11.5a9 9 0 0 1-12.6 8.3L3 21l1.3-5A9 9 0 1 1 21 11.5Z",
+        people:
+          "M3 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 1 0 0 7M17 4a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 3 5v1",
+        copy: "M8 8h12v13H8zM15 5V3H3v13h2",
+        external: "M6 18 18 6M6 6h12v12",
+        queue: "M3 6h18v15H3zM3 11h18M3 6l17-4M8 6l3 5M15 6l3 5M10 14l4 2-4 2z",
+        sort: "M7 20V4M3 8l4-4 4 4M17 4v16m-4-4 4 4 4-4",
+        search: "M18 10.5a7.5 7.5 0 1 0-15 0 7.5 7.5 0 0 0 15 0ZM16 16l5 5",
+        left: "m15 5-7 7 7 7",
+        right: "m9 5 7 7-7 7",
+        check: "m4 12 5 5 11-11",
+        hide: "M4 12h16",
+      };
+      function icon(key) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        const path = document.createElementNS(svg.namespaceURI, "path");
+        for (const [k, v] of Object.entries({
+          viewBox: "0 0 24 24",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": 1.8,
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          "aria-hidden": true,
+        }))
+          svg.setAttribute(k, v);
+        path.setAttribute("d", paths[key]);
+        svg.append(path);
+        return svg;
+      }
+      function el(tag, cls = "", label) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (label !== undefined) e.textContent = label;
+        return e;
+      }
+      function button(label, cls, fn, glyph) {
+        const b = el("button", cls, label);
+        if (glyph) b.prepend(icon(glyph));
+        b.onclick = fn;
+        return b;
+      }
+      function iconButton(label, glyph, fn, cls = "") {
+        const b = button("", "icon " + cls, fn, glyph);
+        b.setAttribute("aria-label", label);
+        b.title = label;
+        return b;
+      }
+      function pressed(b, on) {
+        b.setAttribute("aria-pressed", String(Boolean(on)));
+        return b;
+      }
+      function dateLabel(date) {
+        return new Date(date).toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          timeZone: "UTC",
+        });
+      }
+      function announce(msg) {
+        clearTimeout(announce.timer);
+        $("#toast").textContent = msg;
+        announce.timer = setTimeout(() => ($("#toast").textContent = ""), 2500);
+      }
+      function dialog(title, ...nodes) {
+        $("#dialogTitle").textContent = title;
+        $("#dialogBody").replaceChildren(...nodes);
+        if (!$("#modal").open) $("#modal").showModal();
+      }
+      $("#close").onclick = () => $("#modal").close();
+      function manual(value) {
+        const area = el("textarea");
+        area.value = value;
+        area.rows = 6;
+        area.readOnly = true;
+        area.setAttribute("aria-label", "Text to copy");
+        return area;
+      }
+      async function copy(value, success) {
+        try {
+          await navigator.clipboard.writeText(value);
+          $("#modal").close();
+          announce(success);
+        } catch {
+          const area = manual(value);
+          dialog(
+            "Copy manually",
+            el("p", "", "Select and copy this text. Your browser blocked clipboard access."),
+            area
+          );
+          area.focus();
+          area.select();
+        }
+      }
+      let browser = { edits: {}, kills: [] };
+      try {
+        const cached = JSON.parse(localStorage.getItem(storageKey));
+        if (cached?.edits && Array.isArray(cached.kills)) browser = cached;
+      } catch {
+        $("#warning").hidden = false;
+      }
+      const marks = new Map(
+        cards.map((c) => [
+          c.id,
+          {
+            star: false,
+            shoot: false,
+            values: {},
+            ...c.marks,
+            ...(Object.hasOwn(browser.edits, c.id) ? browser.edits[c.id] : {}),
+          },
+        ])
+      );
+      const kills = new Map(browser.kills);
+      const hidden = (c) => kills.has(c.family_key);
+      function editLines() {
+        const lines = ["SHELF " + data.shelf + " " + data.revision];
+        for (const id of kills.values()) lines.push("KILL " + id);
+        for (const c of cards) {
+          if (hidden(c)) continue;
+          const m = marks.get(c.id);
+          for (const flag of ["star", "shoot"]) {
+            if (Boolean(m[flag]) !== Boolean(c.marks[flag]))
+              lines.push((m[flag] ? "" : "UN") + flag.toUpperCase() + " " + c.id);
+          }
+          if (c.slots.some((s) => (m.values[s] ?? "") !== (c.marks.values?.[s] ?? ""))) {
+            lines.push("FILL " + c.id + " " + JSON.stringify(m.values));
+          }
+        }
+        return lines;
+      }
+      function persist() {
+        try {
+          localStorage.setItem(
+            storageKey,
+            JSON.stringify({ edits: Object.fromEntries(marks), kills: [...kills] })
+          );
+        } catch {
+          $("#warning").hidden = false;
+        }
+        refreshButton();
+      }
+      function refreshButton() {
+        const count = editLines().length - 1;
+        $("#export").replaceChildren(icon("copy"), "Copy feedback" + (count ? " (" + count + ")" : ""));
+      }
+      function backup(lines) {
+        const link = el("a");
+        link.href = URL.createObjectURL(
+          new Blob([JSON.stringify({ lines }, null, 2)], { type: "application/json" })
+        );
+        link.download = "hook-feedback.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+      }
+      function explain() {
+        dialog(
+          "Using the shelf",
+          el(
+            "p",
+            "",
+            "Stars pin hooks. Queue a shoot to save the draft and filming note. Hiding a family removes every matching card and blocks future matches once you import the change."
+          ),
+          el(
+            "p",
+            "",
+            "Edit the green blanks, then use Copy hook for a single line. Copy feedback sends changes to your clipboard. Paste the text into your chat to update the shelf and shooting queue. Nothing is sent automatically."
+          ),
+          el(
+            "p",
+            "",
+            "The multipliers compare likes and comments with separate medians for the same creator. Expand the baseline under a card for sample sizes. A repeated format can be worth trying even if one post underperformed."
+          )
+        );
+      }
+      $("#help").onclick = explain;
+      $("#export").onclick = () => {
+        const lines = editLines();
+        if (lines.length === 1) {
+          explain();
+          return;
+        }
+        const block = lines.join("\n");
+        const actions = el("div", "actions");
+        actions.append(
+          button("Download JSON", "outline", () => backup(lines)),
+          button(
+            "Copy block",
+            "primary",
+            () => copy(block, "Copied. Paste this block into your chat."),
+            "copy"
+          )
+        );
+        dialog(
+          "Save your edits",
+          el(
+            "p",
+            "",
+            "Copy this block into your chat before the next refresh. It updates your queue, stars and drafts. Imported hides apply to the whole family permanently."
+          ),
+          manual(block),
+          actions
+        );
+      };
+      function hideFamily(c) {
+        const n = cards.filter((x) => x.family_key === c.family_key).length;
+        const actions = el("div", "actions");
+        actions.append(
+          button("Cancel", "outline", () => $("#modal").close()),
+          button("Hide family", "primary", () => {
+            kills.set(c.family_key, c.id);
+            $("#modal").close();
+            persist();
+            render();
+            $("#hidden").scrollIntoView({ block: "nearest" });
+          })
+        );
+        dialog(
+          "Hide this family?",
+          el(
+            "p",
+            "",
+            "“" +
+              c.family +
+              "” includes " +
+              n +
+              " " +
+              (n === 1 ? "hook" : "hooks") +
+              ". Importing this change will also remove any queued drafts in this family and block the format on future refreshes. You can undo it here before import."
+          ),
+          actions
+        );
+      }
+      $("#undo").onclick = () => {
+        kills.delete([...kills.keys()].pop());
+        persist();
+        render();
+      };
+      const label = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+      const number = (x) => (x == null ? "—" : x.toLocaleString("en-US", { maximumFractionDigits: 2 }));
+      function metrics(c) {
+        const row = el("div", "metrics"),
+          note = el("details", "baseline");
+        note.append(el("summary", "", "About this baseline"));
+        for (const key of ["likes", "comments"]) {
+          const m = c.metrics[key],
+            r = m.multiple;
+          const status =
+            r == null ? "unknown" : r >= 3 ? "high" : r >= 1.5 ? "good" : r < 0.7 ? "low" : "typical";
+          const word = {
+            unknown: "Unavailable",
+            high: "Outlier",
+            good: "Above normal",
+            low: "Weak",
+            typical: "Typical",
+          }[status];
+          const chip = el("span", "mult " + status, r == null ? "—" : number(r) + "×");
+          const stat = el("span", "metric inline");
+          const desc =
+            number(m.count) +
+            " " +
+            key +
+            " · " +
+            word +
+            " · median " +
+            number(m.median) +
+            " across " +
+            number(m.n) +
+            " posts";
+          stat.title = desc;
+          stat.setAttribute("aria-label", desc);
+          stat.append(icon(key === "likes" ? "heart" : "comment"), number(m.count), chip);
+          row.append(stat);
+          note.append(el("p", "", desc));
+        }
+        const count = el(
+          "span",
+          "inline familyCount" + (c.creators >= 3 ? " strong" : ""),
+          c.creators + (c.creators === 1 ? " creator" : " creators")
+        );
+        count.prepend(icon("people"));
+        count.title = "Distinct creators using this format";
+        row.append(count);
+        note.append(
+          el(
+            "p",
+            "",
+            "Up to 50 recent posts by @" +
+              c.author +
+              " with positive engagement. Missing counts and zero medians produce no multiple."
+          )
+        );
+        return [row, note];
+      }
+      const watcher = new ResizeObserver((entries) => {
+        for (const { target } of entries) target.onscroll();
+      });
+      function film(c) {
+        if (!c.strip.length) return el("p", "absent", c.issue);
+        const box = el("div", "film"),
+          track = el("div", "reel"),
+          arrows = el("div", "arrows");
+        track.tabIndex = 0;
+        track.setAttribute("aria-label", c.type === "reel" ? "Reel frames" : "Reference images");
+        for (const frame of c.strip) {
+          const item = el("figure"),
+            image = el("img");
+          image.src = "data:image/jpeg;base64," + frame.jpg;
+          image.alt = "@" + c.author + " · " + (c.type === "reel" ? "time " : "slide ") + frame.label;
+          image.onload = () => track.onscroll();
+          item.append(image, el("figcaption", "index", frame.label));
+          track.append(item);
+        }
+        const move = (dir) =>
+          track.scrollBy({ left: dir * (track.firstElementChild.offsetWidth + 6), behavior: "instant" });
+        const prev = iconButton("Previous frame", "left", () => move(-1));
+        const next = iconButton("Next frame", "right", () => move(1));
+        track.onscroll = () => {
+          const max = track.scrollWidth - track.clientWidth;
+          arrows.hidden = max < 2;
+          prev.disabled = track.scrollLeft <= 1;
+          next.disabled = track.scrollLeft >= max - 1;
+        };
+        arrows.append(
+          el("span", "index", c.strip.length + (c.type === "reel" ? " frames" : " slides")),
+          prev,
+          next
+        );
+        box.append(track, arrows);
+        watcher.observe(track);
+        return box;
+      }
+      function builder(c, m) {
+        const box = el("div", "builderBox"),
+          top = el("div", "row"),
+          hook = el("p", "hook"),
+          live = el("p", "live");
+        const draft = () =>
+          c.template.replace(/\[([^\[\]\n]+)\]/g, (raw, key) => m.values[key]?.trim() || raw);
+        const copyDraft = () => copy(draft(), "Hook copied");
+        top.append(
+          el("span", "eyebrow", "Make it yours"),
+          button("Copy hook", "outline copy", copyDraft, "copy")
+        );
+        const fields = [];
+        function update() {
+          for (const [field, slot] of fields) {
+            field.value = m.values[slot] || "";
+            field.style.setProperty(
+              "--w",
+              Math.max(4, (field.value || field.placeholder).length * 1.05 + 1.5) + "ch"
+            );
+            if (field.value) field.title = field.value;
+          }
+          live.hidden = !Object.values(m.values).some(Boolean);
+          live.textContent = draft();
+        }
+        for (const [i, part] of c.template.split(/\[([^\[\]\n]+)\]/g).entries()) {
+          if (i % 2 === 0) {
+            hook.append(part);
+            continue;
+          }
+          const field = el("input");
+          field.setAttribute("aria-label", part);
+          field.autocomplete = "off";
+          field.placeholder = part;
+          field.oninput = () => {
+            if (field.value) m.values[part] = field.value;
+            else delete m.values[part];
+            update();
+            persist();
+          };
+          fields.push([field, part]);
+          hook.append(field);
+        }
+        live.setAttribute("aria-live", "polite");
+        update();
+        box.append(top, hook, live);
+        const examples = el("details", "examples"),
+          list = el("ol");
+        for (const item of c.examples) list.append(el("li", "", item));
+        examples.append(el("summary", "", "3 ways to use it"), list);
+        const note = el("p", "note");
+        note.append(el("b", "", "Opening shot"), " · " + c.shoot);
+        box.append(examples, note);
+        return box;
+      }
+      function card(c) {
+        const m = marks.get(c.id);
+        m.values = Object.assign(Object.create(null), m.values);
+        const item = el("article"),
+          head = el("div", "head"),
+          row = el("div", "row"),
+          title = el("div");
+        item.dataset.id = c.id;
+        item.setAttribute("aria-label", c.name);
+        const kind = el("div", "eyebrow");
+        kind.append(el("span", "dot " + c.pattern), c.pattern, el("span", "family", c.family));
+        title.append(kind, el("h2", "", c.name));
+        const star = pressed(
+          iconButton(
+            (m.star ? "Unstar " : "Star ") + c.name,
+            "star",
+            () => {
+              m.star = !m.star;
+              persist();
+              render();
+              announce(m.star ? "Pinned to the top" : "Star removed");
+            },
+            "star"
+          ),
+          m.star
+        );
+        row.append(title, star);
+        const meta = el("div", "meta"),
+          source = el(data.demo ? "b" : "a", "inline", "@" + c.author);
+        if (!data.demo) {
+          source.href = c.url;
+          source.target = "_blank";
+          source.rel = "noopener noreferrer";
+          source.append(icon("external"));
+        }
+        meta.append(source, el("span", "field", label(c.type)), el("span", "field", dateLabel(c.date)));
+        head.append(row, meta);
+        const body = el("div", "body"),
+          tail = el("div", "row tail");
+        const queue = pressed(
+          button(
+            m.shoot ? "Queued" : "Queue shoot",
+            "outline queue",
+            () => {
+              m.shoot = !m.shoot;
+              persist();
+              if (tab === "shoot") {
+                render();
+              } else {
+                queue.replaceChildren(
+                  icon(m.shoot ? "check" : "queue"),
+                  m.shoot ? "Queued" : "Queue shoot"
+                );
+                pressed(queue, m.shoot);
+                views();
+              }
+              announce(m.shoot ? "Added to shoot queue" : "Removed from queue");
+            },
+            m.shoot ? "check" : "queue"
+          ),
+          m.shoot
+        );
+        tail.append(
+          button("Hide family", "subtle", () => hideFamily(c), "hide"),
+          queue
+        );
+        body.append(...metrics(c), el("p", "proof", c.proof), builder(c, m), tail);
+        item.append(head, film(c), body);
+        return item;
+      }
+      let tab = "all",
+        pattern = "all";
+      function views() {
+        const tabs = $("#tabs"),
+          chips = $("#patterns");
+        tabs.replaceChildren();
+        chips.replaceChildren();
+        for (const [key, title, glyph] of [
+          ["all", "All hooks"],
+          ["star", "Starred", "star"],
+          ["shoot", "Shoot queue", "queue"],
+        ]) {
+          const b = pressed(
+            button(
+              title,
+              "tab",
+              () => {
+                tab = key;
+                render();
+              },
+              glyph
+            ),
+            tab === key
+          );
+          const n = cards.filter((c) => !hidden(c) && (key === "all" || marks.get(c.id)[key])).length;
+          b.append(el("span", "counter", n));
+          tabs.append(b);
+        }
+        for (const key of ["all", "builder", "framework", "checklist", "teardown"]) {
+          const chip = pressed(
+            button(key === "all" ? "All" : label(key), "chip", () => {
+              pattern = key;
+              render();
+            }),
+            pattern === key
+          );
+          if (key === "all") {
+            chip.append(el("span", "more", "patterns"));
+            chip.setAttribute("aria-label", "All patterns");
+          }
+          chips.append(chip);
+        }
+      }
+      function score(c) {
+        const s = $("#sort").value;
+        if (s === "outlier")
+          return Math.max(c.metrics.likes.multiple ?? -1, c.metrics.comments.multiple ?? -1);
+        if (s === "family") return c.creators;
+        if (s === "newest") return Date.parse(c.date);
+        return c.metrics[s].count ?? -1;
+      }
+      function units(n, one, many) {
+        return n + " " + (n === 1 ? one : many);
+      }
+      function render() {
+        watcher.disconnect();
+        views();
+        refreshButton();
+        const term = $("#search").value.trim().toLowerCase();
+        const list = cards.filter(
+          (c) =>
+            !hidden(c) &&
+            (tab === "all" || marks.get(c.id)[tab]) &&
+            (pattern === "all" || c.pattern === pattern) &&
+            [
+              c.name,
+              c.family,
+              c.author,
+              "@" + c.author,
+              c.type,
+              c.pattern,
+              c.proof,
+              c.template,
+              c.shoot,
+              ...c.examples,
+              ...Object.values(marks.get(c.id).values),
+            ]
+              .join(" ")
+              .toLowerCase()
+              .includes(term)
+        );
+        list.sort(
+          (a, b) =>
+            Number(marks.get(b.id).star) - Number(marks.get(a.id).star) ||
+            score(b) - score(a) ||
+            ($("#sort").value === "family" ? a.family_key.localeCompare(b.family_key) : 0) ||
+            Date.parse(b.date) - Date.parse(a.date)
+        );
+        $("#cards").replaceChildren(...list.map(card));
+        $("#hidden").hidden = !kills.size;
+        $("#hidden span").textContent =
+          kills.size +
+          (kills.size === 1 ? " family hidden" : " families hidden") +
+          ". Copy feedback to make it permanent.";
+        $("#empty").hidden = Boolean(list.length);
+        $("#empty h2").textContent = cards.length ? "No matching hooks" : "No hooks on this shelf yet";
+        $("#empty p").textContent = cards.length
+          ? "Try another pattern or view."
+          : "New, reusable formats will appear here after your next review.";
+        $("#reset").hidden = !cards.length;
+        const active = cards.filter((c) => !hidden(c));
+        $("#scope").textContent = [
+          data.demo ? "Fictional demo" : data.mode === "jev" ? "Jev review" : "Agent review",
+          units(new Set(active.map((c) => c.author)).size, "creator", "creators"),
+          units(new Set(active.map((c) => c.family_key)).size, "family", "families"),
+          dateLabel(data.updated),
+        ].join("  ·  ");
+      }
+      $("#sort").onchange = render;
+      $("#search").oninput = render;
+      $("#reset").onclick = () => {
+        tab = "all";
+        pattern = "all";
+        $("#search").value = "";
+        render();
+      };
+      $(".search").prepend(icon("search"));
+      $(".sort").prepend(icon("sort"));
+      $("#badge").textContent = data.demo ? "Demo" : "Local";
+      $("#badge").classList.toggle("demo", data.demo);
+      $("#title").textContent = document.title = data.title;
+      render();
+    </script>
+  </body>
+</html>
