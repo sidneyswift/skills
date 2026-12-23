@@ -1,0 +1,4 @@
+interface:
+  display_name: "Articulate Your Thoughts"
+  short_description: "Turn a rambling thought into a clear spoken answer"
+  default_prompt: "Use $articulate-your-thoughts to turn these notes into a 30-second answer I can say in my own voice."
