@@ -27,6 +27,7 @@ that skill.
 - [Design Engagement Journeys](./design-engagement-journeys/SKILL.md) adapts J.B.’s six levers into a journey audit with design changes and tests for each stage.
 - [Build a Loyal Audience](./build-a-loyal-audience/SKILL.md) adapts Tuan Le’s eight cognitive biases into edits for individual posts and recurring series.
 - [Write Viral Hooks](./write-viral-hooks/SKILL.md) adapts Jay Yang’s method for drafting and comparing opening lines and learning from a writer’s published posts.
+- [Hook Steal Engine](./hook-steal-engine/SKILL.md) adapts Eric Siu and Single Grain’s Instagram workflow. The [shelf builder](./hook-steal-engine/scripts/shelf.py) compares author medians, groups formats and imports edits from an [offline page](./hook-steal-engine/assets/shelf.html). The [file guide](./hook-steal-engine/references/files.md) covers local exports and the [connected workflow](./hook-steal-engine/references/connected.md) covers metered review.
 - [The Bitter Lesson](./bitter-lesson/SKILL.md) applies Sutton’s search and learning principle to AI and, by analogy, to workflows. It ties each result to the intervention tested and uses the remaining gap to decide whether to adopt, keep exploring, or stop.
 - `/design-inspiration/`: Mines curated design references to break creative blocks.
 - `/ecosystem-mapping/`: Maps surrounding friction into a reinforcing product ecosystem.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hook Steal Engine"
+  short_description: "Find standout Instagram formats and plan what to shoot"
+  default_prompt: "Use $hook-steal-engine to refresh my Instagram hook shelf from this watchlist and draft three original examples per format for my topics."
