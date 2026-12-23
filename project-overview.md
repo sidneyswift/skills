@@ -21,6 +21,7 @@ that skill.
 - [Try the Impossible](./try-the-impossible/SKILL.md) proposes challenges that might be impossible, attempts the user's pick, and checks the result against the original goal.
 - [First Principles Thinking](./first-principles/SKILL.md) adapts BookNote’s method for separating evidence from inherited assumptions and includes a [decision worksheet](./first-principles/assets/worksheet.md).
 - [Addictive Storytelling](./addictive-storytelling/SKILL.md) teaches story-driven marketing across six formats and includes channel workflows, a visual atlas, and a blank storyboard.
+- [Articulate Your Thoughts](./articulate-your-thoughts/SKILL.md) adapts Michael Hewitt’s five steps for spoken answers. The [rehearsal card](./articulate-your-thoughts/assets/rehearsal-card.pdf) folds to show just the opening, example, and closing cues.
 - [Plan Video Content](./plan-video-content/SKILL.md) adapts Tuan Le’s 12 questions into a [shoot sheet](./plan-video-content/assets/shoot-sheet.pdf) and a [guide to reading video results](./plan-video-content/references/read-the-results.md) for planning the next test.
 - [Edit Video](./edit-video/SKILL.md) covers shot selection, timing, picture and sound continuity, reference study and export review. Its [review tool](./edit-video/scripts/review.py) builds timecoded sheets and shot logs from local footage.
 - [Design Engagement Journeys](./design-engagement-journeys/SKILL.md) adapts J.B.’s six levers into a journey audit with design changes and tests for each stage.
