@@ -1,0 +1,3 @@
+interface:
+  display_name: "The Expert’s Prompt"
+  short_description: "Write the prompt a top expert would give, then run it"

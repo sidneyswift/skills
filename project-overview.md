@@ -18,6 +18,7 @@ that skill.
 ## Skills
 
 - [Boil the Ocean](./boil-the-ocean/SKILL.md) applies Sidney Swift’s principle to work that once seemed too ambitious, with value judged by what the user gets from the finished work and what it enables them to do.
+- [The Expert’s Prompt](./expert-prompt/SKILL.md) is a copyable prompt and installable skill. It asks the agent to name an expert, compare approaches in a few lines and carry out the expert’s imagined prompt.
 - [Try the Impossible](./try-the-impossible/SKILL.md) proposes challenges that might be impossible, attempts the user's pick, and checks the result against the original goal.
 - [First Principles Thinking](./first-principles/SKILL.md) adapts BookNote’s method for separating evidence from inherited assumptions and includes a [decision worksheet](./first-principles/assets/worksheet.md).
 - [Addictive Storytelling](./addictive-storytelling/SKILL.md) teaches story-driven marketing across six formats and includes channel workflows, a visual atlas, and a blank storyboard.
