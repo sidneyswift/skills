@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unslop UI"
+  short_description: "Simplify cluttered screens and fix awkward interactions"
+  default_prompt: "Use $unslop-ui to simplify this screen, keep the important actions and information, and verify the revised flow."
