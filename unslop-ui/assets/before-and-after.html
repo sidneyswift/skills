@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unslop UI · Before and after</title>
+<style>
+  * { box-sizing: border-box }
+  :root { --ink:#23241f; --quiet:#60625a; --line:#dbddd5; --accent:#b23a1c; --paper:#f7f6f1 }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.45 system-ui,sans-serif }
+  main { width:min(1050px, 92%); margin:0 auto; padding:32px 0 40px }
+  h1,h2,h3,p { margin:0 }
+  button,select { font:inherit; color:inherit; cursor:pointer; background:none; border:0; padding:0 }
+  button:focus-visible,select:focus-visible { outline:3px solid #215dd2; outline-offset:3px }
+  [hidden] { display:none !important }
+  header,.pair,.actions,.row,.line,.choices { display:flex; align-items:center; gap:14px }
+  header,.pair,.row,.line { justify-content:space-between }
+  header { padding-bottom:16px; border-bottom:1px solid var(--ink); flex-wrap:wrap }
+  h1 { font-size:1.2rem; letter-spacing:-.05em; display:flex; align-items:center; gap:9px }
+  h1 svg { color:var(--accent); width:26px }
+  .choices { gap:22px }
+  .choices button { color:var(--quiet); padding:10px 0; font-size:.92rem; font-weight:550; border-bottom:2px solid transparent }
+  .choices button[aria-pressed=true] { color:var(--ink); border-color:var(--accent) }
+  .intro { padding:34px 0 30px; flex-wrap:wrap }
+  .mobile { display:none }
+  .replay[aria-disabled=true] { color:var(--quiet); cursor:progress; background:transparent }
+  .intro p { text-wrap:balance; max-width:24em; font:normal clamp(1.75rem,3.6vw,2.6rem)/1.1 Georgia,serif; letter-spacing:-.04em }
+  .comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,4vw,60px) }
+  h2 { margin-bottom:10px; font:600 .76rem/1.5 ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase }
+  .after h2 { color:var(--accent) }
+  .screen,dialog { border:1px solid var(--line); border-radius:12px; background:white; padding:clamp(16px,2.5vw,28px); font-size:.94rem }
+  h3 { font-size:1.36rem; letter-spacing:-.04em; line-height:1.22 }
+  .caption { margin:15px 0 0; color:var(--quiet); max-width:48ch; font-size:.94rem }
+  .sub { display:block; color:var(--quiet); font-size:.86rem; line-height:1.4; margin-top:4px }
+  .stats { display:flex; justify-content:space-around; gap:6px; margin:18px 0; padding:12px 0; text-align:center; background:#f5f5f7; border-radius:8px }
+  .stats b { display:block; font-size:1.2rem }
+  .stats span { font-size:.8rem }
+  .row { width:100%; text-align:left; padding:15px 0; gap:12px; border-bottom:1px solid #e9eae5 }
+  .row:last-child { border-bottom:0 }
+  .row .info { flex:1; min-width:0; overflow-wrap:anywhere }
+  .before .row { padding:9px 6px 9px 11px; margin-top:9px; background:#fafafa; border:0; border-left:4px solid var(--stripe); border-radius:5px }
+  .badge { font-weight:600; font-size:.76rem; border-radius:99px; padding:3px 8px; background:#ddf4e9; color:#20533c }
+  .late { background:#fce6dd; color:#963219 }
+  .view { color:#4239ac; text-decoration:underline; font-size:.86rem; padding:6px 0 }
+  #orders .after h3 { margin-bottom:5px }
+  .after .row:hover,.after .row:focus-visible { background:#f6f6f1 }
+  .arrow { font-size:1.3rem; color:var(--quiet) }
+  dialog { color:inherit; width:min(92%,400px) }
+  dialog::backdrop { background:#20201c55 }
+  label { display:block; font-weight:600; margin-top:18px }
+  select,.outline,.primary { border-radius:7px; padding:10px 14px; min-height:44px; font-weight:550 }
+  select,.outline { background:white; border:1px solid #babcb4 }
+  select { display:block; width:100%; margin-top:6px; font-weight:400 }
+  .primary { color:white; background:var(--ink) }
+  .primary:hover { background:#40413b }
+  .outline:hover { background:#f1f2ed }
+  .actions { margin-top:22px; justify-content:flex-end; gap:10px }
+  .line { padding:13px 0 }
+  .pay { width:100% }
+  .poster { margin:0; width:100%; aspect-ratio:3 / 1; background:#e9b845; position:relative; overflow:hidden }
+  .after .poster { margin-top:16px }
+  .before .poster { margin-bottom:16px }
+  .poster::before,.poster::after { content:""; width:54%; aspect-ratio:1; border-radius:50%; position:absolute; top:13%; background:repeating-radial-gradient(circle,#242521 0 6%,#f2c54c 6% 10%) }
+  .poster::before { left:-4% }
+  .poster::after { right:-4%; top:auto; bottom:13%; background:#b2381b }
+  .skeleton .poster,.tiles span,.skeleton .placeholder { background:#e9eae6; border-radius:4px; color:transparent }
+  .skeleton .poster::before,.skeleton .poster::after { content:none }
+  .summary { display:flow-root }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px }
+  .tiles span { width:100%; aspect-ratio:2 / 1; max-height:82px }
+  .skeleton .placeholder { display:inline-block }
+  .skeleton .pay { background:#e9eae6; color:transparent; cursor:default }
+  #status { min-height:2.9em }
+  .hint { margin-top:20px; font-size:.83rem; color:var(--quiet) }
+  @media(max-width:760px){
+    main { max-width:520px; padding-top:18px }
+    .comparison { grid-template-columns:1fr; gap:30px }
+    .intro { padding:24px 0 }
+    .choices { gap:14px }
+    .mobile { display:block; margin-top:14px }
+    .row { gap:8px }
+    .screen { padding:16px }
+  }
+</style>
+<main>
+  <header>
+    <h1><svg aria-hidden="true" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M0 4H28M0 12H20M0 20H12"/></svg>Unslop UI</h1>
+    <div class="choices" role="group" aria-label="Example">
+      <button aria-pressed="true" aria-controls="orders">Orders</button>
+      <button aria-pressed="false" aria-controls="checkout">Checkout</button>
+    </div>
+  </header>
+  <section id="orders">
+    <div class="intro"><p>Find the delayed order and change its pickup time.</p></div>
+    <div class="comparison">
+      <article class="before">
+        <h2>Before</h2>
+        <div class="screen">
+          <h3>Your print command center</h3>
+          <p class="sub">Welcome back! Here’s an overview of today’s print orders.</p>
+          <div class="stats"><span><b>4</b>Orders</span><span><b>75%</b>On time</span><span><b>1</b>Delayed</span></div>
+          <div class="list"></div>
+        </div>
+        <p class="caption">Every order gets a stripe and a badge. Only “View” opens the order. Editing the time opens a second dialog.</p>
+      </article>
+      <article class="after">
+        <h2>After</h2>
+        <div class="screen"><h3>Today’s print orders</h3><div class="list"></div></div>
+        <p class="caption">Only the delay stands out. Open the order anywhere on the row and change the time in one dialog.</p>
+      </article>
+    </div>
+    <p class="hint">Both lists use the same sample orders. Changes last until you reload this file.</p>
+  </section>
+  <section id="checkout" hidden>
+    <div class="intro pair"><p>Watch the button as the print loads.</p><button class="outline replay">Replay loading</button></div>
+    <div class="comparison">
+      <article class="before">
+        <h2>Before</h2>
+        <div class="screen"><h3>Checkout</h3><div class="summary"></div></div>
+        <p class="caption">The cart flashes empty, then shows unrelated tiles. The late image pushes the action down, away from the total.</p>
+      </article>
+      <article class="after">
+        <h2>After</h2>
+        <div class="screen"><h3>Checkout</h3><div class="summary"></div></div>
+        <p class="caption">One placeholder reserves the print’s space. The total sits just above “Place order.”</p>
+        <button class="outline replay mobile">Replay loading</button>
+      </article>
+    </div>
+    <p id="status" class="hint" role="status"></p>
+  </section>
+  <dialog id="order" aria-labelledby="customer">
+    <form method="dialog">
+      <h3 id="customer"></h3><p class="sub" id="job"></p>
+      <div id="indirect" class="line"><span id="draftTime"></span><button type="button" class="outline" id="edit">Edit pickup</button></div>
+      <div id="direct"></div>
+      <div class="actions"><button type="button" class="outline" id="cancel">Cancel</button><button class="primary">Save pickup</button></div>
+    </form>
+  </dialog>
+  <dialog id="picker" aria-label="Edit pickup">
+    <form method="dialog">
+      <div id="nested"></div>
+      <div class="actions"><button type="button" class="outline" id="back">Cancel</button><button class="primary">Apply</button></div>
+    </form>
+  </dialog>
+  <template id="time">
+    <label>Pickup time<select><option>11 am</option><option>1 pm</option><option>3 pm</option><option>5 pm</option></select></label>
+  </template>
+  <template id="cart">
+    <div class="line total"><b class="placeholder">Total</b><b class="placeholder">$48.00</b></div>
+    <div class="poster" role="img" aria-label="Gold art print with black rings and a red circle"></div>
+    <div class="line"><span class="placeholder">Sunrise print, 12 × 18 in</span><span class="placeholder">Qty 1</span></div>
+    <button class="primary pay">Place order</button>
+  </template>
+</main>
+<script>
+  const $ = selector => document.querySelector(selector);
+  const examples = document.querySelectorAll('.choices button');
+  for (const choice of examples) {
+    choice.onclick = () => {
+      for (const item of examples) {
+        item.setAttribute('aria-pressed', item === choice);
+        document.getElementById(item.getAttribute('aria-controls')).hidden = item !== choice;
+      }
+    };
+  }
+
+  const orders = [
+    { name:'Juniper Press', job:'40 booklets', time:'11 am', color:'#7256da' },
+    { name:'North Pier', job:'200 postcards', time:'1 pm', color:'#ef972a' },
+    { name:'Studio Kite', job:'12 posters', time:'3 pm', color:'#389d82', late:true },
+    { name:'Alba Coffee', job:'80 menus', time:'5 pm', color:'#3675cf' }
+  ];
+  const order = $('#order'), picker = $('#picker');
+  const time = $('#time').content;
+  $('#direct').append(time.cloneNode(true));
+  $('#nested').append(time.cloneNode(true));
+  const direct = $('#direct select'), nested = $('#nested select');
+  let current;
+  function setDraft(value) {
+    direct.value = value;
+    $('#draftTime').textContent = 'Pickup at ' + value;
+  }
+  function openOrder(record, simple) {
+    current = record;
+    $('#customer').textContent = record.name;
+    $('#job').textContent = record.job + (record.late ? ' · Delayed' : ' · On time');
+    $('#indirect').hidden = simple;
+    $('#direct').hidden = !simple;
+    setDraft(record.time);
+    order.showModal();
+  }
+  $('#edit').onclick = () => {
+    nested.value = direct.value;
+    picker.showModal();
+  };
+  $('#picker form').onsubmit = () => setDraft(nested.value);
+  $('#back').onclick = () => picker.close();
+  $('#cancel').onclick = () => order.close();
+  $('#order form').onsubmit = () => {
+    current.time = direct.value;
+    for (const target of current.labels) target.textContent = current.job + ' · ' + current.time;
+  };
+
+  for (const record of orders) {
+    record.labels = [];
+    for (const simple of [false,true]) {
+      const row = document.createElement(simple ? 'button' : 'div');
+      row.className = 'row';
+      row.innerHTML = '<span class="info"><strong></strong><span class="sub"></span></span>';
+      row.querySelector('strong').textContent = record.name;
+      const label = row.querySelector('.sub');
+      record.labels.push(label);
+      label.textContent = record.job + ' · ' + record.time;
+      if (!simple || record.late) {
+        const status = document.createElement('span');
+        status.className = record.late ? 'badge late' : 'badge';
+        status.textContent = record.late ? 'Delayed' : 'On time';
+        row.append(status);
+      }
+      if (simple) {
+        row.insertAdjacentHTML('beforeend','<span class="arrow" aria-hidden="true">›</span>');
+        row.onclick = () => openOrder(record,true);
+        $('.after .list').append(row);
+      } else {
+        row.style.setProperty('--stripe', record.color);
+        const view = document.createElement('button');
+        view.className = 'view';
+        view.textContent = 'View';
+        view.setAttribute('aria-label','View ' + record.name);
+        view.onclick = () => openOrder(record,false);
+        row.append(view);
+        $('.before .list').append(row);
+      }
+    }
+  }
+
+  const before = $('.before .summary'), after = $('.after .summary');
+  const replays = document.querySelectorAll('.replay'), message = $('#status');
+  function cart(target, loading=false) {
+    target.replaceChildren($('#cart').content.cloneNode(true));
+    const button = target.querySelector('.pay');
+    if (target === after) button.before(target.querySelector('.total'));
+    target.classList.toggle('skeleton', loading);
+    target.toggleAttribute('inert', loading);
+    button.disabled = loading;
+    button.onclick = () => { message.textContent = 'Demo complete. No order was sent.'; };
+  }
+  cart(before);
+  cart(after);
+  message.textContent = 'Sample checkout. No payments or orders leave this page.';
+  for (const replay of replays) replay.onclick = () => {
+    if (replay.getAttribute('aria-disabled') === 'true') return;
+    for (const button of replays) button.setAttribute('aria-disabled','true');
+    // When stacked, isolate the intentional jump in the first example.
+    before.style.minHeight = before.getBoundingClientRect().height + 'px';
+    message.textContent = 'Loading the sample checkout…';
+    before.innerHTML = '<p class="line">Your cart is empty.</p>';
+    cart(after,true);
+    setTimeout(() => {
+      before.innerHTML = '<div class="tiles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>';
+    }, 650);
+    setTimeout(() => {
+      cart(before);
+      before.querySelector('.poster').hidden = true;
+    }, 1300);
+    setTimeout(() => {
+      before.querySelector('.poster').hidden = false;
+      cart(after);
+      before.style.minHeight = '';
+      for (const button of replays) button.removeAttribute('aria-disabled');
+      message.textContent = 'Sample checkout loaded. No payments or orders leave this page.';
+    }, 2600);
+  };
+</script>
+</html>
