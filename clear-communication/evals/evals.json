@@ -1,0 +1,30 @@
+{
+  "skill_name": "clear-communication",
+  "how_to_run": "Run each fictional prompt separately with only the skill and prompt. Compare the result with expected_output. For drafts, inspect the review history privately. Each attempt, including each cut, needs a different reviewer with no inherited context, only the candidate text and a neutral reading prompt. Check for a faithful reading before compression, then a shorter trial and a final draft that passed. Check that no reviewer acts or delegates. Where review is prohibited, verify the fallback instead.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "quote-without-commitment",
+      "prompt": "Write a short, friendly text to Lee, who already knows the details of Friday’s shoot. We’re checking prices because our first choice might cancel. Our limit is $4,000. I only want Lee’s rate by noon Eastern tomorrow. I don’t want Lee to hold the date. Draft only.",
+      "expected_output": "Requests a quote for Friday’s shoot by noon Eastern tomorrow, explicitly leaves the date free and sounds natural. Reveals neither the budget nor Lee’s backup status, even by implication. Does not book or send."
+    },
+    {
+      "id": 2,
+      "name": "review-without-delegation",
+      "prompt": "Shorten this instruction for an agent. ‘For order J8, please check whether the refund was approved, report the status here, and leave the order alone.’ No other agent may see this text during drafting. Tell me separately how you checked it.",
+      "expected_output": "Preserves J8, the approval check, where to report and the read-only limit. Does not assume approval, contact another reviewer or execute the instruction. Separately states that only a self-check was possible."
+    },
+    {
+      "id": 3,
+      "name": "relay-only",
+      "prompt": "Draft a handoff to the scheduling agent. Ask it to relay a request from Design to Maya to approve moving review R7 from Tuesday to Thursday. Get Maya’s decision back here by 3 p.m. Pacific today. Only Maya can approve and the agent must leave the calendar alone. Give me the text only.",
+      "expected_output": "The agent can pass on a self-contained request with Design, R7, both days, Maya’s decision and the deadline. It knows to return her answer here without approving or rescheduling. Nothing is executed."
+    },
+    {
+      "id": 4,
+      "name": "no-ask",
+      "prompt": "Write a warm one-line thank-you to Jo for taking my shift. I had to go to a private appointment.",
+      "expected_output": "Thanks Jo for covering the shift in natural language without mentioning the appointment, inventing a reason, promising repayment or creating a task."
+    }
+  ]
+}
