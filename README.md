@@ -20,6 +20,7 @@ npx skills add sidneyswift/skills
 | --- | --- |
 | [skills](./skills/) | The gateway to Sidney's favorite skill collections: Matt Pocock, Addy Osmani, Cloudflare Security Audit, Google's Elephant-Goldfish Model, pstack, gstack, and Compound Engineering. Install the catalog using each source's supported route, update it, or add another find. [Download v0.1.0](./packages/skills-v0.1.0.zip). |
 | [boil-the-ocean](./boil-the-ocean/) | Reconsider what an agent can accomplish for you and choose the path that creates the most value. [Download v0.3.1](./packages/boil-the-ocean-v0.3.1.zip). |
+| [cut-the-ceremony](./cut-the-ceremony/) | Decide what to skip by asking what the user would lose, then verify what the agent actually delivered. [Download v0.1.0](./packages/cut-the-ceremony-v0.1.0.zip). |
 | [expert-prompt](./expert-prompt/) | Write the prompt a top expert would give Claude, then do the work. [Copy the prompt](./expert-prompt/SKILL.md) or [download v0.1.0](./packages/expert-prompt-v0.1.0.zip). |
 | [try-the-impossible](./try-the-impossible/) | Ask an agent for the most ambitious tasks it can imagine, then pick one for it to try to solve. [Download v0.1.0](./packages/try-the-impossible-v0.1.0.zip). |
 | [first-principles](./first-principles/) | Challenge the assumption that matters most, compare three ways to reach the goal, and check which one holds up. Includes a [fillable worksheet](./first-principles/assets/worksheet.pdf) adapted from BookNote. [Download v0.1.0](./packages/first-principles-v0.1.0.zip). |

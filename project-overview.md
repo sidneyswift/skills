@@ -18,6 +18,7 @@ that skill.
 ## Skills
 
 - [Boil the Ocean](./boil-the-ocean/SKILL.md) applies Sidney Swift’s principle to work that once seemed too ambitious, with value judged by what the user gets from the finished work and what it enables them to do.
+- [Cut the Ceremony](./cut-the-ceremony/SKILL.md) asks what would get worse for the user if an agent skipped a task. It then checks whether the evidence could hide an unresolved problem. Its [examples](./cut-the-ceremony/references/evidence.md) cover tests, metrics, releases and handoffs. Inspired by [Jeffrey Emanuel’s public discussion of agent busywork](https://agent-flywheel.com/presentation) and [OpenAI’s research on coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).
 - [The Expert’s Prompt](./expert-prompt/SKILL.md) is a copyable prompt and installable skill. It asks the agent to name an expert, compare approaches in a few lines and carry out the expert’s imagined prompt.
 - [Try the Impossible](./try-the-impossible/SKILL.md) proposes challenges that might be impossible, attempts the user's pick, and checks the result against the original goal.
 - [First Principles Thinking](./first-principles/SKILL.md) adapts BookNote’s method for separating evidence from inherited assumptions and includes a [decision worksheet](./first-principles/assets/worksheet.md).

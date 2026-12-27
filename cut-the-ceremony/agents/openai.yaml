@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cut the Ceremony"
+  short_description: "Cut busywork and verify what agents deliver"
+  default_prompt: "Use $cut-the-ceremony to decide what we can skip without hurting the user, where to focus instead, and how to verify the result."
